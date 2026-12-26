@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Know What You Don't Know</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    p.sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    canvas {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    .note {
+      border-left: 4px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #fde68a;
+      margin-top: 10px;
+    }
+    .report-box {
+      white-space: pre-line;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .card { background: #fff; border: 1px solid #ccc; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Know What You Don't Know</h1>
+      <p class="sub">Offline Palm Preview &amp; Local Report Export (No internet required)</p>
+    </div>
+
+    <div class="card no-print">
+      <strong>1. Profile Details</strong>
+      <div class="grid">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Enter full name" />
+        </div>
+        <div>
+          <label for="sex">Sex</label>
+          <select id="sex">
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="age">Age</label>
+          <input id="age" type="number" min="1" max="120" placeholder="e.g. 49" />
+        </div>
+        <div>
+          <label for="tob">Time of Birth</label>
+          <input id="tob" type="time" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>2. Palm Capture &amp; Line Contrast Preview</strong>
+      <div class="no-print" style="margin-top: 10px;">
+        <label for="palmInput">Capture Palm Photo or Choose from Gallery</label>
+        <input id="palmInput" type="file" accept="image/*" capture="environment" />
+        <button id="enhanceBtn" type="button">Highlight Palm Lines (Offline Filter)</button>
+      </div>
+      <canvas id="palmCanvas" width="600" height="360"></canvas>
+      <div class="note">
+        <strong>Uncertainty Disclaimer:</strong> This offline prototype provides symbolic/entertainment palmistry notes only. It does not predict future events, health, finances, or life outcomes.
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>3. Report Summary</strong>
+      <div id="reportOutput" class="report-box">Fill profile details and capture a palm photo to generate a local summary.</div>
+      <button id="pdfBtn" class="secondary no-print" type="button">Save / Print as PDF</button>
+    </div>
+  </div>
+
+  <script>
+    const palmInput = document.getElementById("palmInput");
+    const enhanceBtn = document.getElementById("enhanceBtn");
+    const pdfBtn = document.getElementById("pdfBtn");
+    const canvas = document.getElementById("palmCanvas");
+    const ctx = canvas.getContext("2d");
+    const reportOutput = document.getElementById("reportOutput");
+
+    let loadedImg = null;
+    let enhanced = false;
+
+    function drawImage() {
+      if (!loadedImg) return;
+      const ratio = Math.min(canvas.width / loadedImg.width, canvas.height / loadedImg.height);
+      const w = loadedImg.width * ratio;
+      const h = loadedImg.height * ratio;
+      const x = (canvas.width - w) / 2;
+      const y = (canvas.height - h) / 2;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = enhanced ? "grayscale(100%) contrast(185%) brightness(92%)" : "none";
+      ctx.drawImage(loadedImg, x, y, w, h);
+      ctx.filter = "none";
+    }
+
+    function buildReport() {
+      const name = document.getElementById("name").value.trim() || "Not provided";
+      const sex = document.getElementById("sex").value || "Not provided";
+      const age = document.getElementById("age").value || "Not provided";
+      const tob = document.getElementById("tob").value || "Not provided";
+
+      reportOutput.textContent =
+        `Name: ${name}\n` +
+        `Sex: ${sex} | Age: ${age} | Time of Birth: ${tob}\n` +
+        `Image Mode: ${enhanced ? "High-Contrast Line Preview" : "Original Capture"}\n\n` +
+        `Observations (Symbolic & Tentative):\n` +
+        `- Life Line zone: Reflects general energy & pacing; lighting/focus can alter visibility.\n` +
+        `- Head Line zone: Symbolic focus on decision-making habits; not a clinical measure.\n` +
+        `- Heart Line zone: Symbolic reflection on interpersonal style; high uncertainty applies.`;
+    }
+
+    palmInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          enhanced = false;
+          drawImage();
+          buildReport();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    enhanceBtn.addEventListener("click", () => {
+      if (!loadedImg) {
+        alert("Pehle haath ki photo select ya capture karein.");
+        return;
+      }
+      enhanced = !enhanced;
+      drawImage();
+      buildReport();
+    });
+
+    ["name", "sex", "age", "tob"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", buildReport);
+      document.getElementById(id).addEventListener("change", buildReport);
+    });
+
+    pdfBtn.addEventListener("click", () => {
+      buildReport();
+      window.print();
+    });
+  </script>
+</body>
+</html>
