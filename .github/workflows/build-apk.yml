@@ -46,6 +46,22 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+      - name: Generate Android Launcher Icons (Offline)
+        run: |
+          python3 scripts/generate_icons.py
+          for d in android/app/src/main/res/mipmap-*; do
+            [ -d "$d" ] && cp assets/icon-512.png "$d/ic_launcher.png" && cp assets/icon-512.png "$d/ic_launcher_round.png"
+          done
+
+      - name: Build Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --stacktrace --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: know-what-you-dont-know-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Build Debug APK
         working-directory: android
