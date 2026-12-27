@@ -2,147 +2,116 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Know What You Don't Know</title>
   <style>
     :root {
-      --bg: #0f1021;
-      --card: #1a1b34;
-      --accent: #f4b942;
-      --accent-2: #8c6ff0;
-      --text: #f5f6ff;
-      --muted: #b6b8d6;
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #334155;
+      --ok: #22c55e;
+      --warn: #ef4444;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
-      background: radial-gradient(circle at top, #23204a, var(--bg) 65%);
-      color: var(--text);
-      padding: 16px;
-    }
-    .app { max-width: 820px; margin: 0 auto; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+    body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); }
+    .container { max-width: 720px; margin: 0 auto; }
     .header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; margin-bottom: 14px;
     }
-    .header h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
-    .header p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .header h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+    .header p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-    }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-top: 10px; margin-bottom: 4px; }
     input, select, button {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 0.95rem;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--text);
+      font-size: 0.94rem;
     }
-    input, select {
-      background: #121326;
-      color: var(--text);
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 600px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-box {
+      background: #0f172a; border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px;
     }
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
+    .chart-title { font-size: 0.86rem; font-weight: 700; color: var(--accent); text-align: center; margin-bottom: 6px; }
+    .btn {
+      background: var(--accent); color: #0f172a; font-weight: 700;
+      border: none; margin-top: 12px; cursor: pointer;
     }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      background: linear-gradient(135deg, var(--accent), #e08e26);
-      color: #16120b;
-      border: none;
+    .btn-secondary {
+      background: #334155; color: var(--text); font-weight: 600;
+      border: 1px solid var(--border); margin-top: 8px; cursor: pointer;
     }
-    button.secondary {
-      background: #2b2d52;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45); font-size: 0.78rem;
+      padding: 5px 9px; width: auto; border-radius: 7px; cursor: pointer;
     }
-    canvas {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 12px;
-      background: #0b0c18;
-      border: 1px solid var(--border);
-      margin-top: 10px;
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    canvas { width: 100%; max-height: 240px; object-fit: contain; border-radius: 10px; border: 1px dashed var(--border); margin-top: 10px; background: #020617; }
+    .status { font-size: 0.84rem; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #0f172a; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.84rem; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { background: #0f172a; color: var(--accent); }
+    .report-box {
+      white-space: pre-wrap; line-height: 1.65; font-size: 0.9rem;
+      background: #0f172a; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; margin-top: 10px;
     }
-    .report h2 { margin: 0 0 8px; color: var(--accent); font-size: 1.15rem; }
-    .section {
-      border-top: 1px dashed var(--border);
-      padding-top: 10px;
-      margin-top: 10px;
+    .session-item {
+      padding: 9px 10px; border-radius: 8px; background: #0f172a;
+      border: 1px solid var(--border); margin-top: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem;
     }
-    .section h3 { margin: 0 0 6px; font-size: 1rem; color: #ffd98e; }
-    .kv {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
-      margin: 8px 0 4px;
-    }
-    .pill {
-      background: #121326;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-    }
+    .session-meta { cursor: pointer; flex: 1; }
     .disclaimer {
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: rgba(140, 111, 240, 0.14);
-      border-left: 3px solid var(--accent-2);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-top: 12px;
+      font-size: 0.78rem; color: var(--muted); background: var(--accent-soft);
+      border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 6px; margin-top: 10px;
     }
     @media print {
       body { background: #fff; color: #000; padding: 0; }
-      .card, .header { background: #fff; color: #000; border: 1px solid #ccc; }
-      .btns, .input-card { display: none; }
+      .no-print { display: none !important; }
+      .card { background: #fff; border: none; padding: 0; }
+      .chart-box, .report-box { background: #fff; color: #000; border: 1px solid #888; }
+      th { background: #eee; color: #000; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="#17142d" stroke="#f4b942" stroke-width="3"/>
-        <circle cx="50" cy="50" r="33" fill="none" stroke="#8c6ff0" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <polygon points="50,14 81,68 19,68" fill="none" stroke="#f4b942" stroke-width="2"/>
-        <polygon points="50,86 81,32 19,32" fill="none" stroke="#f4b942" stroke-width="2" opacity="0.75"/>
-        <circle cx="50" cy="50" r="7" fill="#f4b942"/>
+  <div class="container">
+    <div class="header no-print">
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" stroke="#f59e0b" stroke-width="2.5" />
+        <polygon points="32,8 56,32 32,56 8,32" stroke="#fbbf24" stroke-width="2" fill="rgba(245,158,11,0.14)" />
+        <line x1="8" y1="8" x2="56" y2="56" stroke="#f59e0b" stroke-width="1.2" opacity="0.7" />
+        <line x1="56" y1="8" x2="8" y2="56" stroke="#f59e0b" stroke-width="1.2" opacity="0.7" />
+        <circle cx="32" cy="32" r="5" fill="#f59e0b" />
       </svg>
       <div>
         <h1>Know What You Don't Know</h1>
-        <p>ऑफ़लाइन राशि, जन्म-स्थान, हस्तरेखा एवं जन्म-तिथि विश्लेषण (Hindi Detailed Report)</p>
+        <p>Offline कुंडली (D-1, D-9, D-10, चंद्र), हस्तरेखा एवं लोकल सेशन सेवर</p>
       </div>
     </div>
 
-    <div class="card input-card">
-      <div class="grid">
-        <div>
-          <label for="name">नाम</label>
-          <input id="name" type="text" placeholder="जैसे: सजल घोष" />
-        </div>
+    <div class="card no-print">
+      <h2>1. जन्म एवं व्यक्तिगत विवरण</h2>
+      <label for="name">नाम</label>
+      <input id="name" type="text" placeholder="उदा. सजल घोष" />
+
+      <div class="grid-2">
         <div>
           <label for="sex">लिंग</label>
           <select id="sex">
@@ -152,248 +121,479 @@
           </select>
         </div>
         <div>
-          <label for="dob">जन्म तिथि (Date of Birth)</label>
-          <input id="dob" type="date" />
-        </div>
-        <div>
-          <label for="tob">जन्म समय (वैकल्पिक)</label>
-          <input id="tob" type="time" />
-        </div>
-        <div>
-          <label for="pob">जन्म स्थान (Birth Place)</label>
-          <input id="pob" type="text" placeholder="जैसे: प्रयागराज, उत्तर प्रदेश" />
-        </div>
-        <div>
-          <label for="rashiOverride">राशि (स्वतः या चुनें)</label>
-          <select id="rashiOverride">
-            <option value="auto">जन्म तिथि से स्वतः (सूर्य राशि)</option>
-            <option value="aries">मेष (Aries)</option>
-            <option value="taurus">वृषभ (Taurus)</option>
-            <option value="gemini">मिथुन (Gemini)</option>
-            <option value="cancer">कर्क (Cancer)</option>
-            <option value="leo">सिंह (Leo)</option>
-            <option value="virgo">कन्या (Virgo)</option>
-            <option value="libra">तुला (Libra)</option>
-            <option value="scorpio">वृश्चिक (Scorpio)</option>
-            <option value="sagittarius">धनु (Sagittarius)</option>
-            <option value="capricorn">मकर (Capricorn)</option>
-            <option value="aquarius">कुंभ (Aquarius)</option>
-            <option value="pisces">मीन (Pisces)</option>
-          </select>
+          <label for="age">आयु</label>
+          <input id="age" type="number" min="1" max="120" placeholder="उदा. 49" />
         </div>
       </div>
 
-      <div style="margin-top:12px;">
-        <label for="palmInput">हथेली की फ़ोटो चुनें या कैमरे से लें</label>
-        <input id="palmInput" type="file" accept="image/*" capture="environment" />
-        <canvas id="palmCanvas" width="640" height="360"></canvas>
+      <div class="grid-2">
+        <div>
+          <label for="dob">जन्म तिथि</label>
+          <input id="dob" type="date" onchange="suggestRashi()" />
+        </div>
+        <div>
+          <label for="tob">जन्म समय</label>
+          <input id="tob" type="time" value="08:00" />
+        </div>
       </div>
 
-      <div class="btns">
-        <button id="generateBtn" type="button">विस्तृत हिंदी रिपोर्ट बनाएं</button>
-        <button id="printBtn" class="secondary" type="button">PDF / Print सेव करें</button>
+      <label for="pob">जन्म स्थान</label>
+      <input id="pob" type="text" placeholder="उदा. प्रयागराज, उत्तर प्रदेश" />
+
+      <label for="rashi">राशि (स्वतः सुझाव या चयन)</label>
+      <select id="rashi">
+        <option value="मेष">मेष (1)</option>
+        <option value="वृषभ">वृषभ (2)</option>
+        <option value="मिथुन">मिथुन (3)</option>
+        <option value="कर्क">कर्क (4)</option>
+        <option value="सिंह">सिंह (5)</option>
+        <option value="कन्या">कन्या (6)</option>
+        <option value="तुला">तुला (7)</option>
+        <option value="वृश्चिक">वृश्चिक (8)</option>
+        <option value="धनु">धनु (9)</option>
+        <option value="मकर">मकर (10)</option>
+        <option value="कुंभ">कुंभ (11)</option>
+        <option value="मीन">मीन (12)</option>
+      </select>
+    </div>
+
+    <div class="card no-print">
+      <h2>2. हथेली का फोटो (वैकल्पिक)</h2>
+      <input id="palmInput" type="file" accept="image/*" capture="environment" onchange="loadPalmImage(event)" />
+      <canvas id="previewCanvas" width="400" height="220"></canvas>
+      <div id="photoStatus" class="status">फोटो नहीं ली गई — केवल जन्म विवरण से भी पूरी कुंडली बनेगी।</div>
+      <button class="btn" onclick="generateFullKundaliSession()">पूरी कुंडली, सभी चार्ट व सेशन सेव करें</button>
+    </div>
+
+    <div class="card" id="outputCard" style="display:none;">
+      <h2>3. संपूर्ण कुंडली चार्ट्स (D-1, D-9, D-10, चंद्र)</h2>
+      <div class="charts-grid" id="chartsContainer"></div>
+
+      <h2 style="margin-top:16px;">4. ग्रह स्थिति तालिका (अनुमानित ऑफ़लाइन गणना)</h2>
+      <div id="grahaTableWrap"></div>
+
+      <h2 style="margin-top:16px;">5. विस्तृत हिंदी रिपोर्ट</h2>
+      <div id="reportOutput" class="report-box"></div>
+      <div class="disclaimer">
+        अस्वीकरण: ऑफ़लाइन ब्राउज़र गणना प्रतीकात्मक व अनुमानित है (पूर्ण पंचांग/सटीक अक्षांश-देशांतर के लिए स्थानीय ज्योतिषी या Ephemeris से मिलान करें)। यह चिकित्सा/वित्तीय सलाह नहीं है।
+      </div>
+
+      <div class="no-print">
+        <button class="btn" onclick="shareReport()">शेयर / सेव करें</button>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="copyReport()">रिपोर्ट कॉपी करें</button>
+          <button class="btn-secondary" onclick="tryPrint()">Print / PDF</button>
+        </div>
+        <div id="exportStatus" class="status" style="display:none;"></div>
       </div>
     </div>
 
-    <div id="reportCard" class="card report" style="display:none;"></div>
+    <div class="card no-print">
+      <h2>6. सेव किए गए लोकल सेशन्स (IndexedDB + LocalStorage)</h2>
+      <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+        <button class="btn-secondary" onclick="copyAllSessions()">सभी सेशन्स कॉपी करें</button>
+        <button class="btn-secondary" onclick="clearAllSessions()">सभी सेशन्स हटाएँ</button>
+      </div>
+      <div id="sessionsList"></div>
+    </div>
   </div>
 
   <script>
-    const palmInput = document.getElementById("palmInput");
-    const canvas = document.getElementById("palmCanvas");
-    const ctx = canvas.getContext("2d");
-    let imageLoaded = false;
+    const RASHIS = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
+    const RASHI_SHORT = ["मेष","वृष","मिथ","कर्क","सिंह","कन्या","तुला","वृश्च","धनु","मकर","कुंभ","मीन"];
+    const GRAHA_SHORT = { "सूर्य":"सू", "चंद्र":"चं", "मंगल":"मं", "बुध":"बु", "गुरु":"गु", "शुक्र":"शु", "शनि":"श", "राहु":"रा", "केतु":"के" };
 
-    function drawPlaceholder() {
-      ctx.fillStyle = "#0b0c18";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#b6b8d6";
-      ctx.font = "16px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("हथेली की फ़ोटो यहाँ प्रीव्यू होगी (ऑफ़लाइन)", canvas.width / 2, canvas.height / 2);
+    // North Indian 12-house polygon centers & label coordinates on 300x300 viewBox
+    const HOUSE_POS = [
+      { cx: 150, cy: 78 },   // 1 (Lagna)
+      { cx: 78,  cy: 42 },   // 2
+      { cx: 42,  cy: 82 },   // 3
+      { cx: 88,  cy: 150 },  // 4
+      { cx: 42,  cy: 218 },  // 5
+      { cx: 78,  cy: 258 },  // 6
+      { cx: 150, cy: 222 },  // 7
+      { cx: 222, cy: 258 },  // 8
+      { cx: 258, cy: 218 },  // 9
+      { cx: 212, cy: 150 },  // 10
+      { cx: 258, cy: 82 },   // 11
+      { cx: 222, cy: 42 }    // 12
+    ];
+
+    let currentSession = null;
+    let brightnessScore = null;
+    let dbInstance = null;
+
+    function openDB() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open("kwydk_db", 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("sessions")) {
+            db.createObjectStore("sessions", { keyPath: "id" });
+          }
+        };
+        req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+        req.onerror = () => resolve(null);
+      });
     }
-    drawPlaceholder();
 
-    palmInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
+    function suggestRashi() {
+      const dob = document.getElementById("dob").value;
+      if (!dob) return;
+      const d = new Date(dob + "T00:00:00");
+      const m = d.getMonth() + 1, day = d.getDate();
+      let idx = 0;
+      if ((m === 3 && day >= 21) || (m === 4 && day <= 19)) idx = 0;
+      else if ((m === 4 && day >= 20) || (m === 5 && day <= 20)) idx = 1;
+      else if ((m === 5 && day >= 21) || (m === 6 && day <= 20)) idx = 2;
+      else if ((m === 6 && day >= 21) || (m === 7 && day <= 22)) idx = 3;
+      else if ((m === 7 && day >= 23) || (m === 8 && day <= 22)) idx = 4;
+      else if ((m === 8 && day >= 23) || (m === 9 && day <= 22)) idx = 5;
+      else if ((m === 9 && day >= 23) || (m === 10 && day <= 22)) idx = 6;
+      else if ((m === 10 && day >= 23) || (m === 11 && day <= 21)) idx = 7;
+      else if ((m === 11 && day >= 22) || (m === 12 && day <= 21)) idx = 8;
+      else if ((m === 12 && day >= 22) || (m === 1 && day <= 19)) idx = 9;
+      else if ((m === 1 && day >= 20) || (m === 2 && day <= 18)) idx = 10;
+      else idx = 11;
+      document.getElementById("rashi").value = RASHIS[idx];
+    }
+
+    function loadPalmImage(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          ctx.fillStyle = "#0b0c18";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const canvas = document.getElementById("previewCanvas");
+          const ctx = canvas.getContext("2d");
           const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
-          const w = img.width * scale;
-          const h = img.height * scale;
+          const w = img.width * scale, h = img.height * scale;
+          ctx.fillStyle = "#020617";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-          const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const d = frame.data;
-          for (let i = 0; i < d.length; i += 4) {
-            const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-            const contrast = Math.min(255, Math.max(0, (gray - 128) * 1.35 + 128));
-            d[i] = d[i + 1] = d[i + 2] = contrast;
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let sum = 0, cnt = 0;
+          for (let i = 0; i < data.length; i += 16) {
+            sum += (data[i] + data[i + 1] + data[i + 2]) / 3;
+            cnt++;
           }
-          ctx.putImageData(frame, 0, 0);
-          imageLoaded = true;
+          brightnessScore = Math.round(sum / cnt);
+          const st = document.getElementById("photoStatus");
+          st.innerHTML = brightnessScore < 65
+            ? `<span class="warn">रोशनी कम है (${brightnessScore}/255)।</span>`
+            : `<span class="ok">फोटो तैयार है (ब्राइटनेस: ${brightnessScore}/255)।</span>`;
         };
-        img.src = reader.result;
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-    });
-
-    const rashiData = {
-      aries: { name: "मेष (Aries)", lord: "मंगल", element: "अग्नि", nature: "चर", strengths: "पहल करने की क्षमता, साहस, तेज़ निर्णय और ऊर्जा।", caution: "अधीरता और आवेश में आकर जल्दबाज़ी से बचें।", career: "प्रशासन, नेतृत्व, तकनीकी संचालन, खेल या स्वतंत्र परियोजनाएं।" },
-      taurus: { name: "वृषभ (Taurus)", lord: "शुक्र", element: "पृथ्वी", nature: "स्थिर", strengths: "धैर्य, विश्वसनीयता, व्यावहारिकता और स्थायित्व की चाह।", caution: "ज़िद या बदलाव से अत्यधिक संकोच नुकसान दे सकता है।", career: "वित्त, प्रबंधन, कला, वास्तुकला, आतिथ्य या दीर्घकालिक निवेश।" },
-      gemini: { name: "मिथुन (Gemini)", lord: "बुध", element: "वायु", nature: "द्विस्वभाव", strengths: "संवाद कौशल, जिज्ञासा, तेज़ सीखने की क्षमता और बहुमुखी प्रतिभा।", caution: "ध्यान का बिखराव और अधूरे काम छोड़ने की आदत पर नज़र रखें।", career: "मीडिया, लेखन, विश्लेषण, परामर्श, शिक्षण या डिजिटल माध्यम।" },
-      cancer: { name: "कर्क (Cancer)", lord: "चंद्रमा", element: "जल", nature: "चर", strengths: "संवेदनशीलता, संरक्षण भाव, स्मृति शक्ति और पारिवारिक जुड़ाव।", caution: "भावनात्मक उतार-चढ़ाव को निर्णयों पर हावी न होने दें।", career: "लोक-सेवा, शिक्षा, स्वास्थ्य, परामर्श, प्रबंधन या रचनात्मक क्षेत्र।" },
-      leo: { name: "सिंह (Leo)", lord: "सूर्य", element: "अग्नि", nature: "स्थिर", strengths: "आत्मविश्वास, गरिमा, संगठनात्मक क्षमता और प्रेरणा देने का गुण।", caution: "अहंकार या आलोचना के प्रति असहजता से बचें।", career: "नेतृत्व, नीति-निर्माण, प्रबंधन, जनसंपर्क या रचनात्मक निर्देशन।" },
-      virgo: { name: "कन्या (Virgo)", lord: "बुध", element: "पृथ्वी", nature: "द्विस्वभाव", strengths: "सूक्ष्म निरीक्षण, विश्लेषण, अनुशासन और गुणवत्ता पर ज़ोर।", caution: "अति-विश्लेषण (overthinking) और स्वयं पर अत्यधिक दबाव से बचें।", career: "ऑडिट, लेखा, डेटा विश्लेषण, शोध, गुणवत्ता नियंत्रण या विधि।" },
-      libra: { name: "तुला (Libra)", lord: "शुक्र", element: "वायु", nature: "चर", strengths: "संतुलन, न्यायबोध, कूटनीति और सामंजस्य स्थापित करने की कला।", caution: "निर्णय लेने में देरी या दूसरों को खुश रखने का दबाव न लें।", career: "मध्यस्थता, डिज़ाइन, प्रबंधन, विधिक सलाह या साझेदारी के कार्य।" },
-      scorpio: { name: "वृश्चिक (Scorpio)", lord: "मंगल/केतु", element: "जल", nature: "स्थिर", strengths: "गहन शोध-दृष्टि, संकल्प, गोपनीयता और संकट में टिके रहने की शक्ति।", caution: "अविश्वास या बात को मन में दबाए रखने से बचें।", career: "जाँच/ऑडिट, रणनीतिक विश्लेषण, सुरक्षा, अनुसंधान या जोखिम प्रबंधन।" },
-      sagittarius: { name: "धनु (Sagittarius)", lord: "गुरु", element: "अग्नि", nature: "द्विस्वभाव", strengths: "आशावाद, दर्शन, व्यापक दृष्टिकोण और सीखने की ललक।", caution: "अति-आत्मविश्वास या बारीक विवरणों की अनदेखी न करें।", career: "शिक्षण, यात्रा, प्रकाशन, परामर्श, नीति या अंतर्राष्ट्रीय कार्य।" },
-      capricorn: { name: "मकर (Capricorn)", lord: "शनि", element: "पृथ्वी", nature: "चर", strengths: "कठोर परिश्रम, ज़िम्मेदारी, समय-पालन और दीर्घकालिक रणनीति।", caution: "काम के बोझ में विश्राम और भावनात्मक संवाद न भूलें।", career: "प्रशासन, सरकारी/संस्थागत सेवा, बुनियादी ढांचा, वित्त या नेतृत्व।" },
-      aquarius: { name: "कुंभ (Aquarius)", lord: "शनि/राहु", element: "वायु", nature: "स्थिर", strengths: "स्वतंत्र विचार, नवाचार, सामाजिक चेतना और प्रणालीगत समझ।", caution: "भावनात्मक दूरी या व्यावहारिक नियमों की अनदेखी से बचें।", career: "प्रौद्योगिकी, प्रणाली सुधार, शोध, समाज-कल्याण या रचनात्मक मीडिया।" },
-      pisces: { name: "मीन (Pisces)", lord: "गुरु", element: "जल", nature: "द्विस्वभाव", strengths: "कल्पनाशीलता, करुणा, अंतर्ज्ञान और काव्य-संवेदना।", caution: "अव्यवहारिकता या सीमाएं तय न कर पाने की स्थिति से बचें।", career: "कला, कविता/लेखन, संगीत, परामर्श, आध्यात्मिक या मानवीय कार्य।" }
-    };
-
-    function detectSunRashi(dobStr) {
-      if (!dobStr) return null;
-      const parts = dobStr.split("-");
-      if (parts.length !== 3) return null;
-      const m = Number(parts[1]);
-      const d = Number(parts[2]);
-      if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return "aries";
-      if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return "taurus";
-      if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return "gemini";
-      if ((m === 6 && d >= 21) || (m === 7 && d <= 22)) return "cancer";
-      if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) return "leo";
-      if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return "virgo";
-      if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) return "libra";
-      if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) return "scorpio";
-      if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) return "sagittarius";
-      if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return "capricorn";
-      if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return "aquarius";
-      return "pisces";
     }
 
-    function calcMulank(dobStr) {
-      const digits = (dobStr || "").replace(/\D/g, "");
-      if (digits.length < 8) return null;
-      let n = parseInt(dobStr.split("-")[2] || "0", 10);
-      while (n > 9) n = String(n).split("").reduce((a, b) => a + Number(b), 0);
-      return n || null;
+    function computeKundali(dobStr, tobStr, rashiName) {
+      const baseDate = dobStr ? new Date(`${dobStr}T${tobStr || "08:00"}:00`) : new Date();
+      const dayOfYear = Math.floor((baseDate - new Date(baseDate.getFullYear(), 0, 0)) / 86400000);
+      const mins = baseDate.getHours() * 60 + baseDate.getMinutes();
+      const moonIdx = RASHIS.indexOf(rashiName) >= 0 ? RASHIS.indexOf(rashiName) : 0;
+      const lagnaIdx = (moonIdx + Math.floor(mins / 120)) % 12;
+
+      const offsets = {
+        "सूर्य": (dayOfYear + 260) % 360,
+        "चंद्र": (moonIdx * 30 + (mins % 120) * 0.25) % 360,
+        "मंगल": (dayOfYear * 0.52 + 45) % 360,
+        "बुध": (dayOfYear * 1.05 + 240) % 360,
+        "गुरु": (baseDate.getFullYear() * 30 + dayOfYear * 0.08) % 360,
+        "शुक्र": (dayOfYear * 1.2 + 290) % 360,
+        "शनि": (baseDate.getFullYear() * 12 + dayOfYear * 0.03) % 360,
+        "राहु": (360 - ((baseDate.getFullYear() * 19 + dayOfYear * 0.05) % 360)) % 360
+      };
+      offsets["केतु"] = (offsets["राहु"] + 180) % 360;
+
+      const grahas = Object.entries(offsets).map(([name, deg]) => {
+        const rIdx = Math.floor(deg / 30) % 12;
+        const d9Idx = Math.floor((deg % 30) / (30 / 9)) % 9;
+        const navamshaIdx = (rIdx * 9 + d9Idx) % 12;
+        const d10Idx = (rIdx + Math.floor((deg % 30) / 3)) % 12;
+        const house = ((rIdx - lagnaIdx + 12) % 12) + 1;
+        return {
+          name,
+          deg: (deg % 30).toFixed(1) + "°",
+          rashiIdx: rIdx,
+          rashi: RASHIS[rIdx],
+          house,
+          navamshaIdx,
+          d10Idx
+        };
+      });
+
+      const buildHouses = (ascIdx, mode) => {
+        const houses = Array.from({ length: 12 }, (_, h) => ({
+          rashiNum: ((ascIdx + h) % 12) + 1,
+          planets: []
+        }));
+        grahas.forEach(g => {
+          const targetIdx = mode === "d1" ? g.rashiIdx : mode === "d9" ? g.navamshaIdx : g.d10Idx;
+          const hIdx = (targetIdx - ascIdx + 12) % 12;
+          houses[hIdx].planets.push(GRAHA_SHORT[g.name]);
+        });
+        return houses;
+      };
+
+      const d1Asc = lagnaIdx;
+      const d9Asc = (lagnaIdx * 9) % 12;
+      const d10Asc = (lagnaIdx + 2) % 12;
+      const chandraAsc = moonIdx;
+
+      return {
+        lagnaName: RASHIS[d1Asc],
+        grahas,
+        charts: [
+          { title: "लग्न कुंडली (D-1)", houses: buildHouses(d1Asc, "d1") },
+          { title: "नवांश कुंडली (D-9)", houses: buildHouses(d9Asc, "d9") },
+          { title: "दशांश कुंडली (D-10)", houses: buildHouses(d10Asc, "d10") },
+          { title: "चंद्र कुंडली", houses: buildHouses(chandraAsc, "d1") }
+        ]
+      };
     }
 
-    function calcBhagyank(dobStr) {
-      const digits = (dobStr || "").replace(/\D/g, "");
-      if (digits.length < 8) return null;
-      let sum = digits.split("").reduce((a, b) => a + Number(b), 0);
-      while (sum > 9) sum = String(sum).split("").reduce((a, b) => a + Number(b), 0);
-      return sum || null;
-    }
+    function renderNorthChartSVG(chart) {
+      const labels = chart.houses.map((h, i) => {
+        const pos = HOUSE_POS[i];
+        const pText = h.planets.join(" ");
+        return `
+          <text x="${pos.cx}" y="${pos.cy - 6}" text-anchor="middle" fill="#94a3b8" font-size="10">${h.rashiNum}</text>
+          <text x="${pos.cx}" y="${pos.cy + 10}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">${pText}</text>
+        `;
+      }).join("");
 
-    function calcAge(dobStr) {
-      if (!dobStr) return null;
-      const dob = new Date(dobStr + "T00:00:00");
-      if (Number.isNaN(dob.getTime())) return null;
-      const now = new Date();
-      let age = now.getFullYear() - dob.getFullYear();
-      const m = now.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
-      return age;
-    }
-
-    function placeNote(pobText) {
-      if (!pobText) return "जन्म स्थान दर्ज नहीं किया गया है; सटीक लग्न व चंद्र कुंडली के लिए शहर/ज़िला आवश्यक है।";
-      return `"${pobText}" के आधार पर स्थानीय सूर्योदय, देशांतर और पंचांग मिलान से लग्न व चंद्र राशि की शुद्धता बढ़ती है (ऑफ़लाइन मोड में अक्षांश-देशांतर गणना शामिल नहीं है)।`;
-    }
-
-    const mulankNotes = {
-      1: "सूर्य से प्रभावित — नेतृत्व, आत्मविश्वास और स्वतंत्र निर्णय क्षमता।",
-      2: "चंद्रमा से प्रभावित — संवेदनशीलता, कूटनीति और भावनात्मक संतुलन।",
-      3: "गुरु से प्रभावित — ज्ञान, रचनात्मकता, शिक्षण और मार्गदर्शन की प्रवृत्ति।",
-      4: "राहु से प्रभावित — व्यावहारिकता, व्यवस्था, तकनीक और लीक से हटकर सोच।",
-      5: "बुध से प्रभावित — संवाद कौशल, विश्लेषण, व्यापार और तेज़ अनुकूलन।",
-      6: "शुक्र से प्रभावित — कला, सौंदर्यबोध, पारिवारिक सामंजस्य और सुख-सुविधा।",
-      7: "केतु से प्रभावित — अंतर्ज्ञान, शोध, आध्यात्मिकता और गहरा चिंतन।",
-      8: "शनि से प्रभावित — अनुशासन, धैर्य, दीर्घकालिक संघर्ष और ठोस उपलब्धि।",
-      9: "मंगल से प्रभावित — ऊर्जा, साहस, न्यायप्रियता और निर्णायक कार्यशैली।"
-    };
-
-    document.getElementById("generateBtn").addEventListener("click", () => {
-      const name = document.getElementById("name").value.trim() || "अज्ञात जातक";
-      const sex = document.getElementById("sex").value;
-      const dob = document.getElementById("dob").value;
-      const tob = document.getElementById("tob").value || "उपलब्ध नहीं";
-      const pob = document.getElementById("pob").value.trim();
-      const override = document.getElementById("rashiOverride").value;
-
-      const rashiKey = override === "auto" ? detectSunRashi(dob) : override;
-      const rashi = rashiKey ? rashiData[rashiKey] : null;
-      const age = calcAge(dob);
-      const mulank = calcMulank(dob);
-      const bhagyank = calcBhagyank(dob);
-
-      const reportCard = document.getElementById("reportCard");
-      reportCard.style.display = "block";
-      reportCard.innerHTML = `
-        <h2>विस्तृत हिंदी राशि, जन्म-स्थान, अंक एवं हस्तरेखा रिपोर्ट</h2>
-        <p><strong>नाम:</strong> ${name} | <strong>लिंग:</strong> ${sex} | <strong>जन्म तिथि:</strong> ${dob || "नहीं दी गई"} | <strong>आयु:</strong> ${age !== null ? age + " वर्ष" : "—"} | <strong>जन्म समय:</strong> ${tob} | <strong>जन्म स्थान:</strong> ${pob || "नहीं दिया गया"}</p>
-
-        <div class="section">
-          <h3>1. जन्म स्थान व कुंडली संदर्भ</h3>
-          <p>${placeNote(pob)}</p>
-        </div>
-
-        <div class="section">
-          <h3>2. राशि विवरण (${override === "auto" ? "जन्म तिथि आधारित — सूर्य राशि" : "चयनित राशि"})</h3>
-          ${rashi ? `
-            <div class="kv">
-              <div class="pill"><strong>राशि:</strong> ${rashi.name}</div>
-              <div class="pill"><strong>स्वामी ग्रह:</strong> ${rashi.lord}</div>
-              <div class="pill"><strong>तत्व:</strong> ${rashi.element}</div>
-              <div class="pill"><strong>स्वभाव:</strong> ${rashi.nature}</div>
-            </div>
-            <p><strong>प्रमुख गुण:</strong> ${rashi.strengths}</p>
-            <p><strong>सावधानी:</strong> ${rashi.caution}</p>
-            <p><strong>अनुकूल कार्यक्षेत्र:</strong> ${rashi.career}</p>
-          ` : `<p>कृपया जन्म तिथि भरें या ऊपर से राशि चुनें।</p>`}
-        </div>
-
-        <div class="section">
-          <h3>3. अंक ज्योतिष (मूलांक व भाग्यांक)</h3>
-          <p><strong>मूलांक:</strong> ${mulank ?? "—"} — ${mulank ? mulankNotes[mulank] : "जन्म तिथि भरने पर गणना होगी।"}</p>
-          <p><strong>भाग्यांक:</strong> ${bhagyank ?? "—"} — ${bhagyank ? mulankNotes[bhagyank] : "जन्म तिथि भरने पर गणना होगी।"}</p>
-        </div>
-
-        <div class="section">
-          <h3>4. प्रमुख हस्तरेखा संकेत (प्रतीकात्मक अवलोकन)</h3>
-          <p><strong>जीवन रेखा:</strong> ऊर्जा, दिनचर्या और जीवन-संतुलन का संकेत। स्पष्ट प्रकाश में ली गई फ़ोटो से रेखा की गहराई बेहतर दिखती है।</p>
-          <p><strong>मस्तिष्क रेखा:</strong> विश्लेषण, एकाग्रता और समस्या-समाधान की शैली को दर्शाती है।</p>
-          <p><strong>हृदय रेखा:</strong> भावनात्मक स्थिरता, संबंधों में निष्ठा और संवेदनशीलता का परिचायक।</p>
-          <p><strong>भाग्य रेखा:</strong> कार्यक्षेत्र में निरंतरता, ज़िम्मेदारी और समय के साथ परिपक्वता का संकेत।</p>
-        </div>
-
-        <div class="section">
-          <h3>5. व्यावहारिक सुझाव</h3>
-          <p><strong>फ़ोटो स्थिति:</strong> ${imageLoaded ? "हथेली की फ़ोटो लोड और कॉन्ट्रास्ट-प्रोसेस हो चुकी है।" : "बिना फ़ोटो के केवल जन्म-विवरण/राशि आधारित प्रारंभिक रिपोर्ट बनी है।"}</p>
-          <p><strong>सलाह:</strong> बड़े वित्तीय, स्वास्थ्य या क़ानूनी निर्णय केवल राशि, अंक, जन्म स्थान या रेखाओं के आधार पर न लें; तथ्यों, अनुभव और विशेषज्ञ परामर्श को प्राथमिकता दें।</p>
-        </div>
-
-        <div class="disclaimer">
-          <strong>अस्वीकरण (Disclaimer):</strong> यह रिपोर्ट पूर्णतः ऑफ़लाइन, प्रतीकात्मक और आत्म-चिंतन के उद्देश्य से तैयार की गई है। सटीक लग्न/चंद्र कुंडली के लिए जन्म समय, स्थान और पंचांग का मिलान करें।
+      return `
+        <div class="chart-box">
+          <div class="chart-title">${chart.title}</div>
+          <svg viewBox="0 0 300 300" width="100%" aria-label="${chart.title}">
+            <rect x="6" y="6" width="288" height="288" fill="#020617" stroke="#f59e0b" stroke-width="2" />
+            <polygon points="150,6 294,150 150,294 6,150" fill="none" stroke="#f59e0b" stroke-width="1.6" />
+            <line x1="6" y1="6" x2="294" y2="294" stroke="#64748b" stroke-width="1.2" />
+            <line x1="294" y1="6" x2="6" y2="294" stroke="#64748b" stroke-width="1.2" />
+            ${labels}
+          </svg>
         </div>
       `;
-      reportCard.scrollIntoView({ behavior: "smooth" });
-    });
+    }
 
-    document.getElementById("printBtn").addEventListener("click", () => {
-      if (document.getElementById("reportCard").style.display === "none") {
-        document.getElementById("generateBtn").click();
+    function renderGrahaTable(grahas) {
+      const rows = grahas.map(g => `
+        <tr>
+          <td><strong>${g.name}</strong></td>
+          <td>${g.rashi}</td>
+          <td>भाव ${g.house}</td>
+          <td>${g.deg}</td>
+        </tr>
+      `).join("");
+      document.getElementById("grahaTableWrap").innerHTML = `
+        <table>
+          <thead><tr><th>ग्रह</th><th>राशि</th><th>भाव</th><th>अंश</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function generateFullKundaliSession() {
+      const profile = {
+        name: document.getElementById("name").value.trim() || "जातक",
+        sex: document.getElementById("sex").value,
+        age: document.getElementById("age").value || "—",
+        dob: document.getElementById("dob").value || "",
+        tob: document.getElementById("tob").value || "08:00",
+        pob: document.getElementById("pob").value.trim() || "—",
+        rashi: document.getElementById("rashi").value
+      };
+      const kundali = computeKundali(profile.dob, profile.tob, profile.rashi);
+      const nowStr = new Date().toLocaleString("hi-IN");
+
+      const grahaLines = kundali.grahas.map(g => `- ${g.name}: ${g.rashi} (भाव ${g.house}, ${g.deg})`).join("\n");
+      const reportText = [
+        `=== Know What You Don't Know — संपूर्ण कुंडली रिपोर्ट ===`,
+        `सेशन समय: ${nowStr}`,
+        `नाम: ${profile.name} | लिंग: ${profile.sex} | आयु: ${profile.age}`,
+        `जन्म: ${profile.dob || "—"} ${profile.tob} | स्थान: ${profile.pob}`,
+        `राशि: ${profile.rashi} | लग्न (अनुमानित): ${kundali.lagnaName}`,
+        `फोटो ब्राइटनेस: ${brightnessScore === null ? "नहीं ली गई" : brightnessScore + "/255"}`,
+        ``,
+        `[ग्रह स्थिति]`,
+        grahaLines,
+        ``,
+        `[प्रतीकात्मक हस्तरेखा संकेत]`,
+        `• जीवन रेखा: दिनचर्या और ऊर्जा संतुलन।`,
+        `• मस्तिष्क रेखा: योजनाबद्ध निर्णय व एकाग्रता।`,
+        `• हृदय रेखा: पारिवारिक व भावनात्मक सामंजस्य।`
+      ].join("\n");
+
+      const session = {
+        id: "sess_" + Date.now(),
+        createdAt: nowStr,
+        profile,
+        brightnessScore,
+        kundali,
+        reportText
+      };
+
+      currentSession = session;
+      applySessionToUI(session);
+      saveSessionLocally(session);
+    }
+
+    function applySessionToUI(session) {
+      document.getElementById("name").value = session.profile.name;
+      document.getElementById("sex").value = session.profile.sex;
+      document.getElementById("age").value = session.profile.age === "—" ? "" : session.profile.age;
+      document.getElementById("dob").value = session.profile.dob;
+      document.getElementById("tob").value = session.profile.tob;
+      document.getElementById("pob").value = session.profile.pob === "—" ? "" : session.profile.pob;
+      document.getElementById("rashi").value = session.profile.rashi;
+
+      document.getElementById("chartsContainer").innerHTML = session.kundali.charts.map(renderNorthChartSVG).join("");
+      renderGrahaTable(session.kundali.grahas);
+      document.getElementById("reportOutput").textContent = session.reportText;
+      document.getElementById("outputCard").style.display = "block";
+      document.getElementById("outputCard").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function saveSessionLocally(session) {
+      // 1. localStorage mirror (latest 25)
+      let ls = [];
+      try { ls = JSON.parse(localStorage.getItem("kwydk_sessions") || "[]"); } catch (e) {}
+      ls.unshift(session);
+      ls = ls.slice(0, 25);
+      try { localStorage.setItem("kwydk_sessions", JSON.stringify(ls)); } catch (e) {}
+
+      // 2. IndexedDB (full persistence)
+      const db = dbInstance || await openDB();
+      if (db) {
+        const tx = db.transaction("sessions", "readwrite");
+        tx.objectStore("sessions").put(session);
       }
-      window.print();
-    });
+      await renderSessionsList();
+    }
+
+    async function loadAllSessions() {
+      const db = dbInstance || await openDB();
+      if (db) {
+        return new Promise((resolve) => {
+          const tx = db.transaction("sessions", "readonly");
+          const req = tx.objectStore("sessions").getAll();
+          req.onsuccess = () => {
+            const arr = (req.result || []).sort((a, b) => b.id.localeCompare(a.id));
+            if (arr.length) return resolve(arr);
+            try { resolve(JSON.parse(localStorage.getItem("kwydk_sessions") || "[]")); } catch (e) { resolve([]); }
+          };
+          req.onerror = () => resolve([]);
+        });
+      }
+      try { return JSON.parse(localStorage.getItem("kwydk_sessions") || "[]"); } catch (e) { return []; }
+    }
+
+    async function renderSessionsList() {
+      const list = await loadAllSessions();
+      const wrap = document.getElementById("sessionsList");
+      if (!list.length) {
+        wrap.innerHTML = `<p style="font-size:0.84rem;color:var(--muted);margin:0;">कोई सेव किया गया सेशन नहीं है।</p>`;
+        return;
+      }
+      wrap.innerHTML = list.map(s => `
+        <div class="session-item">
+          <div class="session-meta" onclick='loadSessionById("${s.id}")'>
+            <strong>${s.profile.name}</strong> (${s.profile.rashi} | लग्न: ${s.kundali.lagnaName})<br/>
+            <span style="color:var(--muted);font-size:0.75rem;">${s.createdAt}</span>
+          </div>
+          <button class="btn-danger" onclick='deleteSessionById("${s.id}")'>हटाएँ</button>
+        </div>
+      `).join("");
+    }
+
+    async function loadSessionById(id) {
+      const list = await loadAllSessions();
+      const found = list.find(s => s.id === id);
+      if (!found) return;
+      currentSession = found;
+      applySessionToUI(found);
+    }
+
+    async function deleteSessionById(id) {
+      const db = dbInstance || await openDB();
+      if (db) {
+        const tx = db.transaction("sessions", "readwrite");
+        tx.objectStore("sessions").delete(id);
+      }
+      let ls = [];
+      try { ls = JSON.parse(localStorage.getItem("kwydk_sessions") || "[]"); } catch (e) {}
+      ls = ls.filter(s => s.id !== id);
+      localStorage.setItem("kwydk_sessions", JSON.stringify(ls));
+      await renderSessionsList();
+    }
+
+    async function clearAllSessions() {
+      const db = dbInstance || await openDB();
+      if (db) {
+        const tx = db.transaction("sessions", "readwrite");
+        tx.objectStore("sessions").clear();
+      }
+      localStorage.removeItem("kwydk_sessions");
+      await renderSessionsList();
+    }
+
+    async function copyAllSessions() {
+      const list = await loadAllSessions();
+      if (!list.length) return showExportMsg("कोई सेशन सेव नहीं है।", false);
+      const merged = list.map(s => s.reportText).join("\n\n------------------------------\n\n");
+      await writeClipboard(merged);
+      showExportMsg(`${list.length} सेशन्स की रिपोर्ट कॉपी हो गई!`);
+    }
+
+    function showExportMsg(msg, ok = true) {
+      const el = document.getElementById("exportStatus");
+      el.style.display = "block";
+      el.innerHTML = `<span class="${ok ? "ok" : "warn"}">${msg}</span>`;
+    }
+
+    async function writeClipboard(text) {
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    async function shareReport() {
+      if (!currentSession) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Know What You Don't Know - कुंडली", text: currentSession.reportText });
+          showExportMsg("रिपोर्ट शेयर/सेव के लिए खोल दी गई।");
+          return;
+        } catch (e) { if (e.name === "AbortError") return; }
+      }
+      await copyReport();
+    }
+
+    async function copyReport() {
+      if (!currentSession) return;
+      await writeClipboard(currentSession.reportText);
+      showExportMsg("पूरी कुंडली रिपोर्ट कॉपी हो गई।");
+    }
+
+    function tryPrint() {
+      try { window.print(); showExportMsg("यदि APK में Print न खुले, तो 'शेयर / सेव करें' या 'रिपोर्ट कॉपी करें' चुनें।"); }
+      catch (e) { showExportMsg("Print समर्थित नहीं है।", false); }
+    }
+
+    (async () => {
+      await openDB();
+      await renderSessionsList();
+    })();
   </script>
 </body>
 </html>
