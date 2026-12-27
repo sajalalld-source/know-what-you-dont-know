@@ -1,34 +1,51 @@
-import os, struct, zlib, math
+from pathlib import Path
+import struct
+import zlib
 
-def make_png(w, h, rgba_fn):
-    raw = bytearray()
-    for y in range(h):
-        raw.append(0)
-        for x in range(w):
-            r, g, b, a = rgba_fn(x, y, w, h)
-            raw.extend((r, g, b, a))
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "android" / "app" / "src" / "main" / "res"
+
+def write_png(path: Path, size: int, bg=(18, 28, 56), fg=(245, 198, 92)):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cx = cy = (size - 1) / 2.0
+    r_outer = size * 0.42
+    r_inner = size * 0.24
+    rows = []
+    for y in range(size):
+        row = bytearray([0])
+        for x in range(size):
+            dx, dy = x - cx, y - cy
+            dist = (dx * dx + dy * dy) ** 0.5
+            if abs(dist - r_outer) < size * 0.035 or dist < r_inner:
+                row.extend((*fg, 255))
+            else:
+                row.extend((*bg, 255))
+        rows.append(bytes(row))
+    raw = zlib.compress(b"".join(rows), level=9)
+
     def chunk(tag, data):
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    idat = zlib.compress(bytes(raw), level=6)
-    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
+        crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+        return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", crc)
 
-def icon_pixel(x, y, w, h):
-    cx, cy = w / 2, h / 2
-    dx, dy = x - cx, y - cy
-    r = math.hypot(dx, dy)
-    max_r = w * 0.48
-    if r > max_r:
-        return (15, 23, 42, 0)
-    if abs(r - max_r * 0.90) < w * 0.03:
-        return (245, 158, 11, 255)
-    diamond = abs(dx) + abs(dy)
-    if abs(diamond - max_r * 0.72) < w * 0.022:
-        return (251, 191, 36, 255)
-    if r < w * 0.07:
-        return (245, 158, 11, 255)
-    return (15, 23, 42, 255)
+    ihdr = struct.pack("!IIBBBBB", size, size, 8, 6, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", raw) + chunk(b"IEND", b"")
+    path.write_bytes(png)
 
-os.makedirs("assets", exist_ok=True)
-with open("assets/icon-512.png", "wb") as f:
-    f.write(make_png(256, 256, icon_pixel))
+def main():
+    sizes = {
+        "mipmap-mdpi": 48,
+        "mipmap-hdpi": 72,
+        "mipmap-xhdpi": 96,
+        "mipmap-xxhdpi": 144,
+        "mipmap-xxxhdpi": 192,
+    }
+    for folder, px in sizes.items():
+        d = RES / folder
+        for old in d.glob("ic_launcher*"):
+            old.unlink()
+        write_png(d / "ic_launcher.png", px)
+        write_png(d / "ic_launcher_round.png", px)
+        write_png(d / "ic_launcher_foreground.png", px)
+
+if __name__ == "__main__":
+    main()
