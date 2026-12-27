@@ -1,5 +1,6 @@
 {
   "appId": "com.sajal.palmistry",
   "appName": "Know What You Don't Know",
-  "webDir": "www"
+  "webDir": "www",
+  "bundledWebRuntime": false
 }
